@@ -1,0 +1,17 @@
+# 核心（CUDA 版请按官方索引安装，如 --index-url https://download.pytorch.org/whl/cu128）
+torch>=2.7
+torchvision>=0.22
+torchao>=0.7
+onnx>=1.17
+
+# CPU 推理可改装 onnxruntime；GPU 推理需 onnxruntime-gpu（需本机 CUDA/cuDNN）
+onnxruntime-gpu>=1.20
+
+# 推理服务
+fastapi>=0.115
+ray[serve]>=2.9
+pillow>=10
+
+# 其它
+numpy>=1.26
+pydantic>=2.0
