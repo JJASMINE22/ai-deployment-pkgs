@@ -123,9 +123,9 @@ class MultiScaleLinearAttention(nn.Module):
 
         vk = torch.matmul(v, k)
         out = torch.matmul(vk, q)
-        if out.dtype == torch.float16:
-            # prevent overflow
-            out = out.float()
+        # if out.dtype == torch.float16:
+        #     # prevent overflow
+        #     out = out.float()
 
         out = out[:, :, :-1] / (out[:, :, -1:] + self.eps)
 
@@ -171,10 +171,19 @@ class MultiScaleLinearAttention(nn.Module):
             dim=1
         )
 
-        if H * W > self.size:
-            out = self.relu_linear_attn(qkv)
-        else:
-            out = self.relu_quadratic_attn(qkv)
+        # if H * W > self.size:
+        #     out = self.relu_linear_attn(qkv)
+        # else:
+        #     out = self.relu_quadratic_attn(qkv)
+
+        # out = torch.cond(
+        #     H * W > self.size,
+        #     self.relu_linear_attn,
+        #     self.relu_quadratic_attn,
+        #     (qkv,)
+        # )
+
+        out = self.relu_linear_attn(qkv)
 
         if self.residual_connection:
             return residual + self.o(out)

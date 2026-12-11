@@ -4,6 +4,8 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+demo/
+demo.py
 
 # 运行产物（模型/编译缓存，不入库）
 cache/*

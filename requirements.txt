@@ -4,6 +4,9 @@ torchvision>=0.22
 torchao>=0.7
 onnx>=1.17
 
+# 示例模型（e2e/onnx/quant/cuda_backbone.py 的 ResNet18 backbone）
+timm>=1.0
+
 # CPU 推理可改装 onnxruntime；GPU 推理需 onnxruntime-gpu（需本机 CUDA/cuDNN）
 onnxruntime-gpu>=1.20
 
